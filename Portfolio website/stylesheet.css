@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --paper: #fffcee;
+  --pink: #ff00ff;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: var(--paper);
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #111;
+  font-family: Menlo, Monaco, monospace;
+}
+
+/* Ruby Lee title */
+.intro {
+  position: absolute;
+  z-index: 2;
+  top: clamp(88px, 11vh, 150px);
+  left: clamp(24px, 5vw, 72px);
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+.intro h1 {
+  color: var(--pink);
+  font-family: Futura, "Futura PT", "Century Gothic", sans-serif;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+/* Image and links move together */
+.hero {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  transform: translateY(6vh);
+}
+
+.hero img {
+  display: block;
+  width: clamp(180px, 23vw, 320px);
+  max-width: 60vw;
+  max-height: 50vh;
+  height: auto;
+  object-fit: contain;
+}
+
+.side-links {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.side-links a {
+  position: absolute;
+  font-family: Menlo, Monaco, monospace;
+  font-size: clamp(12px, 1.3vw, 18px);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  pointer-events: auto;
+  color: rgb(187, 0, 0);
+}
+
+.side-links a:hover {
+  opacity: 0.65;
+}
+
+.side-links a:nth-child(1) {
+  top: 44%;
+  left: calc(50% - clamp(230px, 27vw, 380px));
+}
+
+.side-links a:nth-child(2) {
+  top: 40%;
+  left: calc(50% + clamp(150px, 18vw, 230px));
+}
+
+.side-links a:nth-child(3) {
+  top: 56%;
+  left: calc(50% - clamp(230px, 27vw, 380px));
+}
+
+.side-links a:nth-child(4) {
+  top: 62%;
+  left: calc(50% + clamp(150px, 18vw, 230px));
+}
+
+@media (max-width: 700px) {
+  .intro {
+    top: 24px;
+    left: 18px;
+  }
+
+  .intro h1 {
+    font-size: clamp(40px, 10vw, 72px);
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+    padding: 120px 24px 36px;
+  
+  }
+
+  .hero img {
+    width: min(60vw, 260px);
+    max-height: 42vh;
+  }
+
+  .side-links {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 22px;
+    pointer-events: auto;
+  }
+
+  .side-links a {
+    position: static;
+  }
+}
+.contact-email {
+  position: fixed;
+  right: clamp(12px, 2vw, 32px);
+  bottom: 20px;
+  z-index: 5;
+  margin: 0;
+  color: navy;
+  font-family: Futura, "Futura PT", "Century Gothic", sans-serif;
+  font-style: italic;
+  font-size: clamp(12px, 1.2vw, 10px);
+}
+.contact-email a {
+  color: inherit;
+  text-decoration: none;
+}
+

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected artwork by Ruby Lee.">
+  <title>Ruby Lee — Work</title>
+  <link rel="stylesheet" href="work.css">
+  <script src="work.js" defer></script>
+</head>
+<body>
+  <main class="gallery-page">
+    <header class="site-header">
+
+  <nav aria-label="Main navigation">
+    <a href="../index.html">HOME</a>
+    <a href="../cv/cv.html">CV</a>
+    <a href="https://www.instagram.com/rubylee.art/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+    <a href="https://www.youtube.com/@ARTofRubyLee" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
+  </nav>
+</header>
+
+    <section class="work-section" aria-live="polite">
+      <h1>Selected Work</h1>
+
+      <div class="column-labels" aria-hidden="true">
+        <span>WORK</span>
+        <span></span>
+        <span>MEDIUM · YEAR</span>
+      </div>
+
+      <div id="work-list" class="work-list"></div>
+    </section>
+  </main>
+
+  <dialog id="artwork-dialog" class="artwork-dialog" aria-labelledby="dialog-title">
+    <button
+      id="close-dialog"
+      class="close-dialog"
+      type="button"
+      aria-label="Close artwork view"
+    >×</button>
+
+    <div class="dialog-content">
+      <aside class="dialog-info">
+        <p class="eyebrow">SELECTED WORK</p>
+        <h2 id="dialog-title"></h2>
+
+        <p class="dialog-details">
+          <span id="dialog-medium"></span>,
+          <button
+            id="dialog-year"
+            class="year-toggle"
+            type="button"
+            aria-pressed="false"
+          ></button>
+        </p>
+      </aside>
+
+      <div id="dialog-visual" class="dialog-visual"></div>
+    </div>
+    <button
+  id="previous-work"
+  class="artwork-arrow artwork-arrow-previous"
+  type="button"
+  aria-label="Previous artwork"
+>←</button>
+
+<button
+  id="next-work"
+  class="artwork-arrow artwork-arrow-next"
+  type="button"
+  aria-label="Next artwork"
+>→</button>
+  </dialog>
+</body>
+</html>
