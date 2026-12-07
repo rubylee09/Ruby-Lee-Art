@@ -5,6 +5,8 @@
 :root {
   --paper: #fffcee;
   --pink: #ff00ff;
+  --link-color: rgb(187, 0, 0);
+  --link-hover-color: #ffb6d5;
 }
 
 html,
@@ -44,7 +46,7 @@ p {
   line-height: 1.15;
 }
 
-/* Image and links move together */
+/* Center image and position links around it */
 .hero {
   position: relative;
   display: grid;
@@ -72,16 +74,18 @@ p {
 
 .side-links a {
   position: absolute;
+  color: var(--link-color);
   font-family: Menlo, Monaco, monospace;
   font-size: clamp(12px, 1.3vw, 18px);
   letter-spacing: 0.08em;
   text-decoration: none;
+  white-space: nowrap;
   pointer-events: auto;
-  color: rgb(187, 0, 0);
+  transition: color 0.2s ease;
 }
 
 .side-links a:hover {
-  opacity: 0.65;
+  color: var(--link-hover-color);
 }
 
 .side-links a:nth-child(1) {
@@ -104,6 +108,7 @@ p {
   left: calc(50% + clamp(150px, 18vw, 230px));
 }
 
+/* Keep the desktop arrangement on mobile */
 @media (max-width: 700px) {
   .intro {
     top: 24px;
@@ -115,32 +120,59 @@ p {
   }
 
   .hero {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 32px;
-    padding: 120px 24px 36px;
-  
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 24px;
+    transform: translateY(6vh);
   }
 
   .hero img {
-    width: min(60vw, 260px);
-    max-height: 42vh;
+    width: clamp(120px, 35vw, 230px);
+    max-width: 50vw;
+    max-height: 40vh;
   }
 
   .side-links {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px 22px;
-    pointer-events: auto;
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
   }
 
   .side-links a {
-    position: static;
+    font-size: clamp(10px, 2.5vw, 14px);
+  }
+
+  .side-links a:nth-child(1) {
+    top: 44%;
+    left: 5%;
+  }
+
+  .side-links a:nth-child(2) {
+    top: 40%;
+    right: 5%;
+    left: auto;
+  }
+
+  .side-links a:nth-child(3) {
+    top: 56%;
+    left: 4%;
+  }
+
+  .side-links a:nth-child(4) {
+    top: 62%;
+    right: 4%;
+    left: auto;
+  }
+
+  .contact-email {
+    right: 12px;
+    bottom: 12px;
+    font-size: 11px;
   }
 }
+
 .contact-email {
   position: fixed;
   right: clamp(12px, 2vw, 32px);
@@ -152,8 +184,8 @@ p {
   font-style: italic;
   font-size: clamp(12px, 1.2vw, 10px);
 }
+
 .contact-email a {
   color: inherit;
   text-decoration: none;
 }
-
